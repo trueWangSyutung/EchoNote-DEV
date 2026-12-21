@@ -1,0 +1,6 @@
+dependencies:
+  # Opus encoder for live recording (design doc FR-03, default 16 kbps / 16 kHz mono).
+  # 78/esp-opus is the plain-C libopus port (leaner than the C++ esp-opus-encoder
+  # wrapper and not PSRAM/Xtensa-bound), IDF >=5.0, builds for esp32c3.
+  78/esp-opus:
+    version: "^1.0.5"

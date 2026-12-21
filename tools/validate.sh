@@ -144,6 +144,54 @@ run_static_checks() {
             "${test_dir}/test_demo_${demo}_runtime"
         done
     fi
+    # --- EchoNote pure-logic host tests (always run; no ESP-IDF required) ---
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/protocol/include \
+        tests/test_echonote_frame.c components/protocol/echonote_frame.c \
+        -o "${test_dir}/test_echonote_frame"
+    "${test_dir}/test_echonote_frame"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/protocol/include \
+        tests/test_echonote_pair.c components/protocol/echonote_pair.c \
+        -o "${test_dir}/test_echonote_pair"
+    "${test_dir}/test_echonote_pair"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/protocol/include \
+        tests/test_echonote_manifest.c components/protocol/echonote_manifest.c \
+        -o "${test_dir}/test_echonote_manifest"
+    "${test_dir}/test_echonote_manifest"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/storage/include \
+        tests/test_echonote_storage.c components/storage/echonote_crc.c \
+        components/storage/echonote_block.c components/storage/echonote_ack.c \
+        -o "${test_dir}/test_echonote_storage"
+    "${test_dir}/test_echonote_storage"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/kernel/include \
+        tests/test_echonote_sm.c components/kernel/echonote_sm.c \
+        -o "${test_dir}/test_echonote_sm"
+    "${test_dir}/test_echonote_sm"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/audio/include \
+        tests/test_echonote_pcm_ring.c components/audio/en_pcm_ring.c \
+        -o "${test_dir}/test_echonote_pcm_ring"
+    "${test_dir}/test_echonote_pcm_ring"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Icomponents/recorder/include -Icomponents/storage/include \
+        tests/test_echonote_pack.c components/recorder/en_pack.c \
+        -o "${test_dir}/test_echonote_pack"
+    "${test_dir}/test_echonote_pack"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/recorder/include \
+        tests/test_echonote_markers.c components/recorder/en_markers.c \
+        -o "${test_dir}/test_echonote_markers"
+    "${test_dir}/test_echonote_markers"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Icomponents/transport/include -Icomponents/storage/include \
+        tests/test_echonote_sync.c components/transport/en_sync.c \
+        -o "${test_dir}/test_echonote_sync"
+    "${test_dir}/test_echonote_sync"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/security/include \
+        tests/test_echonote_auth.c components/security/en_auth.c \
+        -o "${test_dir}/test_echonote_auth"
+    "${test_dir}/test_echonote_auth"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/protocol/include \
+        tests/test_echonote_gatt.c components/protocol/echonote_gatt.c \
+        -o "${test_dir}/test_echonote_gatt"
+    "${test_dir}/test_echonote_gatt"
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_battery_profile.py
     if [[ "${demo_present}" == 1 ]]; then
         PYTHONDONTWRITEBYTECODE=1 python3 tests/test_deep_sleep_contract.py

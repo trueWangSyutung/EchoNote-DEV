@@ -1,4 +1,11 @@
-# Name,   Type, SubType, Offset,   Size,     Flags
-nvs,      data, nvs,     0x9000,   0x6000,
-phy_init, data, phy,     0xf000,   0x1000,
-factory,  app,  factory, 0x10000,  0x7f0000,
+# EchoNote A/B OTA layout for 8 MiB flash (design doc §9.1).
+# All offsets/sizes 64 KiB aligned for app partitions; totals end at 0x800000.
+# OTA 槽扩大以容纳 GB2312 全字符字体;流式设备不长期存音频,storage 相应缩小。
+# Name,   Type, SubType,  Offset,   Size,     Flags
+nvs,      data, nvs,      0x9000,   0x6000,
+phy_init, data, phy,      0xF000,   0x1000,
+otadata,  data, ota,      0x10000,  0x2000,
+ota_0,    app,  ota_0,    0x20000,  0x2C0000,
+ota_1,    app,  ota_1,    0x2E0000, 0x2C0000,
+storage,  data, littlefs, 0x5A0000, 0x250000,
+coredump, data, coredump, 0x7F0000, 0x10000,
