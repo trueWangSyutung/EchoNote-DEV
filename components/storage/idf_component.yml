@@ -1,0 +1,5 @@
+dependencies:
+  # Offline recording store on the LittleFS `storage` partition (design doc §6.2, FR-05).
+  # joltwallet/esp_littlefs is the de-facto managed component; 1.23.x targets esp32c3, IDF >=5.0.
+  joltwallet/littlefs:
+    version: "^1.23.0"

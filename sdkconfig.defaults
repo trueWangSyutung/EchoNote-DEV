@@ -44,3 +44,29 @@ CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
 CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
 CONFIG_BT_NIMBLE_HOST_BASED_PRIVACY=n
 CONFIG_BT_NIMBLE_NVS_PERSIST=n
+
+# ================= EchoNote product additions =================
+# --- A/B OTA with application rollback (design doc §9.1, §9.5) ---
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# Rollback watchdog: unconfirmed new image reboots back to the healthy slot.
+CONFIG_BOOTLOADER_WDT_ENABLE=y
+CONFIG_ESP_TASK_WDT_EN=y
+
+# --- HTTPS + certificate bundle for GitCode Release OTA (no TLS bypass) ---
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_ESP_HTTPS_OTA_ENABLE_PARTIAL_DOWNLOAD=y
+CONFIG_ESP_TLS_INSECURE=n
+CONFIG_ESP_TLS_SERVER_CERT_BUNDLE=n
+
+# --- LittleFS storage partition (managed component) ---
+CONFIG_WL_SECTOR_SIZE_4096=y
+CONFIG_SPI_FLASH_DANGEROUS_WRITE_ABORTS=y
+
+# --- NimBLE: EchoNote is a GATT peripheral with one connection ---
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247
+CONFIG_BT_NIMBLE_SVC_GAP_DEVICE_NAME=\"EchoNote\"
+
+# EchoNote UI: 配对二维码
+CONFIG_LV_USE_QRCODE=y
+CONFIG_LV_USE_FONT_PLACEHOLDER=y
+CONFIG_LV_FONT_FMT_TXT_LARGE=y
